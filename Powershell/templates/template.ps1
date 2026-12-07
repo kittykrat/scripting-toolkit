@@ -11,6 +11,10 @@
   Author: YOUR NAME HERE
   Date: 2026-12-04
 #>
+[CmdletBinding()]
+param (
+  [string]$Example
+)
 
 $ErrorActionPreference = "Stop"
 
