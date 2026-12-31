@@ -40,4 +40,9 @@ Add-LogEntry 'INFO' "Starting as $env:USERNAME on $env:COMPUTERNAME"
 #-----------------------------------------------------------
 
 
+#-----------------------------------------------------------
+
+$RunStats = $script:Stats
+Write-Host "`n`n"
+
 Add-LogEntry 'INFO' "Template.ps1 has successfully completed."
