@@ -43,6 +43,12 @@ Add-LogEntry 'INFO' "Starting as $env:USERNAME on $env:COMPUTERNAME"
 #-----------------------------------------------------------
 
 $RunStats = $script:Stats
-Write-Host "`n`n"
+Write-Host "`n`n       #################### `n       ### " -NoNewline
+Write-Host "RUN SUMMARY" -ForegroundColor Yellow -NoNewline
+Write-Host "###`n       #################### `n"
+Write-Host "Errors logged:                       " -ForegroundCoclor Gray -NoNewline
+Write-Host "$($RunStats.Errors)"
+Write-Host "Warnings logged:                     " -ForegroundCoclor Gray -NoNewline
+Write-Host "$($RunStats.Warnings)"
 
 Add-LogEntry 'INFO' "Template.ps1 has successfully completed."
