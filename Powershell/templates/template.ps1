@@ -1,6 +1,6 @@
 #-----------------------------------------------------------
-# Author:       : YOUR_NAME_HERE
-# FileName      : SCRIPT-NAME-HERE.ps1
+# Author:       : kittykrat
+# FileName      : template.ps1
 # Version       : 1.0
 # Revision      : 
 # Created       : 2026-12-31
@@ -21,7 +21,14 @@ param (
 #-----------------------------------------------------------
 
 $ErrorActionPreference = "Stop"
-$Stats = [ordered]@{"Errors"=0; "Warnings"=0}
+$script:Stats = [ordered]@{
+          Errors = 0
+        Warnings = 0 
+}
+. "$PSScriptRoot\tools\helper.ps1"
+$LogFile = $script:LogFile
+
+Add-LogEntry 'INFO' "Starting as $env:USERNAME on $env:COMPUTERNAME"
 
 #-----------------------------------------------------------
 # FUNCTIONS
@@ -33,4 +40,4 @@ $Stats = [ordered]@{"Errors"=0; "Warnings"=0}
 #-----------------------------------------------------------
 
 
-Add-LogEntry "INFO" "Script has successfully completed."
+Add-LogEntry 'INFO' "Template.ps1 has successfully completed."
